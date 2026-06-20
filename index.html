@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Father's Day, Dad!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="start-screen">
+        <div class="card-background-img"></div>
+        
+        <div id="greeting-section" class="section-container">
+            <button id="open-card-btn" class="main-button pulse">Click Here, Dad! ❤️</button>
+        </div>
+        
+        <div id="start-text-container" class="start-text-container hidden">
+            <h1 class="card-title">Happy Father's Day! 🥳🎉</h1>
+            <p class="subtitle">You are the best, Dad.</p>
+        </div>
+        
+        <button id="see-memories-btn" class="main-button hidden pulse">See Some Memories</button>
+    </div>
+
+    <div id="main-content" class="hidden">
+        
+        <audio id="bg-music" loop>
+            <source src="main-background.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="memory-audio"></audio>
+
+        <div id="dynamic-heading" class="section-container">
+            <h1 id="stage-text">Pop the Balloon!</h1>
+        </div>
+
+        <div id="balloon-stage" class="hidden grid-placement">
+            </div>
+
+        <div id="polaroid-overlay" class="polaroid-overlay hidden">
+            <div class="polaroid-wrapper">
+                <button class="close-btn" onclick="hidePolaroid()">&times;</button>
+                <div class="polaroid-frame">
+                    <div class="img-container">
+                        <img id="polaroid-img" src="" alt="Memory">
+                    </div>
+                    <p id="polaroid-note">My favorite note.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="nav-btn-container" class="section-container hidden">
+            <button id="read-letter-btn" class="main-button pulse">A Letter For You ✉️</button>
+        </div>
+
+        <div id="letter-section" class="letter-content hidden fade-in">
+            <h2>Dear Papaaa,</h2>
+            <p>Main khuda mein maanu kyun
+             Tu khuda mere liye 🧿 🌸✨🙏🏻.</p>
+            <p class="signature">Love, [Apki Pyari Badi Beti❣️ and Bakal Choti Beti👻]</p>
+            
+            <button id="play-video-btn" class="main-button video-btn-inline pulse">Play Video 🎥</button>
+        </div>
+
+        <div id="video-overlay" class="polaroid-overlay hidden">
+            <div class="video-modal-fullscreen">
+                <button class="close-btn video-close" onclick="hideVideo()">&times;</button>
+                
+                <video id="dad-video" controls playsinline>
+                    <source src="video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

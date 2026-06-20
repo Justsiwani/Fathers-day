@@ -1,0 +1,329 @@
+/* Base Mobile-First Styles */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Georgia', serif;
+    background-color: #fdf6e3;
+    color: #333;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hidden { display: none !important; }
+.fade-in { animation: fadeIn 1.2s forwards; }
+
+/* The Full Container */
+#main-content {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    padding: 20px 20px 80px 20px; /* Space for buttons at the bottom */
+}
+
+/* Background Image Holder (Add your background here) */
+.card-background-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Behind everything */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* UNCOMMENT and Add your image name below */
+    /* background-image: url('your-card-background.jpg'); */
+    
+    /* Fallback color/gradient if no image linked */
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(253,246,227,1) 100%);
+}
+
+.section-container {
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+#start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Main Buttons styling */
+.main-button {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: white;
+    background-color: #2c3e50;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    width: 90%;
+    max-width: 320px;
+    margin: 20px auto;
+    display: block;
+ 
+}
+
+.card-title {
+    font-size: 2.2rem;
+    color: #c0392b;
+    margin: 0 0 10px 0;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 0;
+}
+
+/* Balloon Page Heading Style */
+#stage-text {
+    font-size: 1.8rem;
+    color: #333;
+    margin-top: 30px;
+}
+
+/* Floating Balloon Stage Container */
+#balloon-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    box-sizing: border-box;
+    padding: 100px 10px; /* Space for the header */
+}
+
+/* Fixed Non-Overlapping Layout */
+/* Fixed Non-Overlapping Layout (Column View) */
+.grid-placement {
+   display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+/* Balloon wrapper positioning within grid */
+.balloon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    max-width: 80px;
+}
+
+.balloon {
+    width: 65px;
+    height: 80px;
+    background-color: var(--balloon-color, red);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    position: relative;
+    box-shadow: inset -6px -6px 12px rgba(0,0,0,0.15);
+}
+
+.balloon::after {
+    content: "▼";
+    position: absolute;
+    bottom: -8px;
+    left: 23px;
+    color: var(--balloon-color, red);
+    font-size: 12px;
+}
+
+/* Floating Thread Styling */
+.balloon-thread {
+    width: 2px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.25);
+    margin-top: 6px;
+}
+
+/* Presentational Full-Screen Overlay (Polaroid and Video) */
+.polaroid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.polaroid-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 320px;
+}
+
+.close-btn {
+    position: absolute;
+    top: -22px;
+    right: -10px;
+    width: 44px;
+    height: 44px;
+    background-color: #c0392b;
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 38px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 2010;
+    text-align: center;
+}
+
+/* Special styling for the Video X button to make it easy to cut */
+.video-close {
+    top: 20px;
+    right: 20px;
+    background-color: transparent;
+    border: 3px solid white;
+    font-size: 32px;
+}
+
+.polaroid-frame {
+    background: white;
+    padding: 12px 12px 45px 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transform: rotate(-1.5deg);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.img-container {
+    width: 100%;
+    height: 250px;
+    background-color: #eee;
+    overflow: hidden;
+}
+
+/* NEW: Full Size Image without cropping */
+.polaroid-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Shows full image, no crop */
+    display: block;
+}
+
+#polaroid-note {
+    font-size: 1rem;
+    margin: 15px 0 0 0;
+    text-align: center;
+    font-style: italic;
+    color: #444;
+}
+
+/* Whole Screen Video Presentation Holder */
+.video-modal-fullscreen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+.video-modal-fullscreen video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 100vh;
+}
+
+/* Navigation Button Container (Letter/Video Area) */
+#nav-btn-container {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+/* Text Letter Document Styling */
+.letter-content {
+    background-color: white;
+    padding: 24px 24px 80px 24px; /* Space for the video button */
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    width: 90%;
+    max-width: 400px;
+    margin: 15px auto 60px auto;
+    text-align: left;
+    line-height: 1.5;
+    max-height: 70vh; /* Keeps text within phone screen */
+    overflow-y: auto; /* Allows scrolling letter */
+    box-sizing: border-box;
+    z-index: 100;
+    position: relative;
+}
+
+.signature {
+    font-family: cursive;
+    margin-top: 25px;
+    font-size: 1.1rem;
+}
+
+/* Placement for the video button beneath signature */
+.video-btn-inline {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 30px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.pulse {
+    animation: pulseAnimation 2.2s infinite ease-in-out;
+}
+
+@keyframes pulseAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+/* CONFETTI CONTINUOUS POPPERS STYLING */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999; /* Over everything until interacting */
+}
